@@ -26,7 +26,7 @@ Documents and history are stored in the browser (localStorage). No account, no d
 
 ## How it was built
 
-1. **Discovery:** product interviews turned into written product and technical decisions (`docs/`): what the editor and home screen do, the AI contract, storage, security and the design system.
+1. **Discovery:** written product and technical decisions (`docs/`): what the editor and home screen do, the AI contract, storage, security and the design system.
 2. **Implementation:** the decisions were split into small tasks on a board and built one at a time on a `development` branch, each change passing `pnpm check` (format, lint, types, licenses, tests, build) before it was committed.
 3. **Polish:** the running app was used and reviewed in the browser, in light and dark, and refined from that experience: the AI call policy, the brand colour and type scale, accessibility and contrast, the toolbar, footer and AI bubble.
 
@@ -99,16 +99,3 @@ pnpm format       # apply Prettier
 - The API is built for local use: it binds to localhost, with an input size cap and a model allowlist, but no per-IP rate limit.
 - Markdown can be normalized when it round-trips through the editor.
 - Free OpenRouter models have a daily request cap; when it is reached the AI shows as unavailable.
-
-## What I'd do differently with more time
-
-- Run the AI against a real provider contract test in CI instead of fakes only.
-- Add browser-level tests (Playwright) for the flows that jsdom cannot cover well, such as selection, focus and popovers.
-- Add sync and accounts, then move storage off localStorage: real data models for documents and history in a database, a migrations setup, and a persistence layer behind the existing storage interface.
-- Add more slash actions, including ones focused on code blocks (explain, fix, add comments).
-- Add richer structured logging on the server, with the same redaction rules.
-- Add a settings screen to tweak AI options, such as the model per task and the idle pause.
-- Add links and horizontal rules to the formatting toolbar, which needs a small URL input.
-- Use the software development lifecycle more fully: issues for each task, a branch per change, pull requests with review and CI checks before merging to `main`, versioned releases with tags and a changelog.
-- Add CI/CD automation: a pipeline on every pull request that runs `pnpm check`, builds both apps and scans dependencies and code for vulnerabilities (`pnpm audit`, secret and static analysis), either as repository workflows or as AI hooks that run the same gate before each commit.
-- Let the user pick the restructure operation (move, split, merge) in the slash menu.

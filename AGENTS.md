@@ -182,4 +182,4 @@ Open: <questions, risks, follow-ups>
 
 ## Git
 
-Work on `development`; `main` is for releases. Short, imperative commit messages. One commit per change; update any doc the change touches. Add one dependency or one upgrade per commit. The raw AI session files in `ai-sessions/` are added last, unedited except for masked secrets, as the brief requires.
+Work on `development`; `main` is for releases. Short, imperative commit messages. One commit per change; update any doc the change touches. Add one dependency or one upgrade per commit.

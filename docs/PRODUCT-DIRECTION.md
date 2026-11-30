@@ -1,6 +1,6 @@
 # Product Direction: AI Co-Author Editor
 
-Record of the product decisions made before development, for the editor described in `NEW - Chiri-Engineering-Assessment-AI-Document-Editor.pdf`. It covers how the editor and the home screen behave and what is in or out of scope. It does not cover stack or architecture.
+Record of the product decisions made before development, for the editor. It covers how the editor and the home screen behave and what is in or out of scope. It does not cover stack or architecture.
 
 **Guiding principle:** the user writes; the AI is a co-author that notices things, speaks up quietly, and never changes the document without a visible diff and an explicit accept.
 
@@ -36,7 +36,7 @@ Neutral, factual one-liners on edits ("Wordy: same meaning in 3 words"). Direct 
 3. Slash menu, Notion-style: `/` opens the AI menu; pressing space or Esc closes it and keeps the `/` as plain text. Slash actions only work on existing text (rewrite paragraph, change tone, ask what's missing); nothing generates new content from nothing.
 
 **D10. Restructure section (Phase 1).**
-The brief asks for AI that can "restructure sections". Via the `/` menu, the user can ask the AI to **move, split, or merge** a section. Same rules as text edits: scoped to the chosen section, previewed in place, nothing applied until Accept.
+The editor lets the AI "restructure sections". Via the `/` menu, the user can ask the AI to **move, split, or merge** a section. Same rules as text edits: scoped to the chosen section, previewed in place, nothing applied until Accept.
 
 **D11. Restructure preview.**
 Same card and Accept / Dismiss / Refine. A moved section shows an accent bar at its new place and a dashed ghost at the old place.
@@ -68,7 +68,7 @@ Ghost-text autocomplete, margin markers, side-by-side diff, multi-variant rewrit
 
 ## Phase 2: future improvements
 
-**Programmer functions** (outside the brief's scope, deferred): editing existing code blocks (fix, comment, explain, convert language), Markdown formatting fixes, inserting a new snippet from an instruction (would need an explicit exception to D9's "no content from nothing"), line-level diff previews for code, a code-aware toolbar, and `/` handling inside code blocks.
+**Programmer functions** (out of scope for now, deferred): editing existing code blocks (fix, comment, explain, convert language), Markdown formatting fixes, inserting a new snippet from an instruction (would need an explicit exception to D9's "no content from nothing"), line-level diff previews for code, a code-aware toolbar, and `/` handling inside code blocks.
 
 **Other:** document-wide analysis (repeated arguments, global tone drift), multi-variant rewrites, side-by-side diff, Cmd+K palette, per-flag-type settings and "don't flag this again".
 

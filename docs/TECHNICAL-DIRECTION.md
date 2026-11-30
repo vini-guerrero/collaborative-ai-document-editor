@@ -1,16 +1,16 @@
 # Technical Direction: AI Co-Author Editor
 
-Technical decisions for the product described in `PRODUCT-DIRECTION.md` (D1-D17, H1-H7) and the brief in `NEW - Chiri-Engineering-Assessment-AI-Document-Editor.pdf`. The product is settled; this file covers only what blocks building. Decisions are numbered T1 to T13.
+Technical decisions for the product described in `PRODUCT-DIRECTION.md` (D1-D17, H1-H7). The product is settled; this file covers only what blocks building. Decisions are numbered T1 to T13.
 
-**Constraints from the brief:** no database, auth or Docker; OpenRouter key with a $5 cap; focused 4-6 hour build; public GitHub repo; README with run steps, what was built and what would change with more time.
+**Constraints:** no database, auth or Docker; OpenRouter key with a $5 cap; a focused 4-6 hour build; public GitHub repo; README with run steps, what was built and what would change with more time.
 
 ## Decisions
 
 **T1. Stack: TypeScript + React + Vite + TipTap (ProseMirror).**
-It gives exact position mapping for inline tracked changes, anchored cards, the slash menu and single-step undo (D5, D9, D11, D17), and the brief endorses a prebuilt editor.
+It gives exact position mapping for inline tracked changes, anchored cards, the slash menu and single-step undo (D5, D9, D11, D17), and a prebuilt editor is acceptable.
 
 **T2. The Markdown string is the canonical document.**
-The brief says the user writes Markdown, the raw toggle (D15) becomes trivial, and prompts stay simple. TipTap converts to and from it through the official `@tiptap/markdown` package. Round-trip edge cases are accepted for a showcase. *(Amended 2026-11-17: the community `tiptap-markdown` this decision first named is unmaintained since 2025-09 and pulls in extra libraries; the official package is released in step with TipTap. Raw HTML in the Markdown source must never become live DOM, and the round trip is covered by tests in phase 23.)*
+The user writes Markdown, so the raw toggle (D15) becomes trivial, and prompts stay simple. TipTap converts to and from it through the official `@tiptap/markdown` package. Round-trip edge cases are accepted for a showcase. *(Amended 2026-11-17: the community `tiptap-markdown` this decision first named is unmaintained since 2025-09 and pulls in extra libraries; the official package is released in step with TipTap. Raw HTML in the Markdown source must never become live DOM, and the round trip is covered by tests in phase 23.)*
 
 **T3. Flags and previews are ProseMirror plugin state rendered as decorations; the document changes only on Accept, in one transaction.**
 This keeps the saved Markdown clean, gives a single Cmd+Z step (D17), and lets flags map through edits and drop when the text changes. Word-level diffs use the `diff` library.
@@ -30,7 +30,7 @@ An index plus one entry per document holds Markdown, title, updatedAt and histor
 All are env-configured through a config module that can become app settings later. The per-IP rate limit is deferred to Phase 2, because the product record doesn't require it and the $5 key cap bounds the worst case.
 
 **T8. Hosting: none. The app runs locally only.**
-Reviewers clone it and run it with their own OpenRouter key in `.env`. A concise root `README.md` gives the install and run steps.
+Anyone can clone it and run it with their own OpenRouter key in `.env`. A concise root `README.md` gives the install and run steps.
 
 **T9. Testing: Vitest unit tests for the pure logic.**
 Covered: word diff, flag mapping through edits, content-hash cache, zod schemas, `DocumentStore`, and proxy limits with a mocked provider. No test calls the real model. Playwright, agent-browsing and MCP-driven tests are deferred to a later phase.
@@ -69,7 +69,6 @@ The general guidelines in `guidelines/` (coding, Node, React, UI/UX) are the ful
 - Strict TypeScript, ESLint and Prettier.
 - `.env` is gitignored and `.env.example` is committed.
 - Work happens on `development`; remote is `git@github.com:vini-guerrero/collaborative-ai-document-editor.git`.
-- Raw AI session `.jsonl` files go in `ai-sessions/`, committed unedited (only secrets masked) as the brief requires. They are added last, once the work is done.
 
 ## Proposed file tree
 
@@ -82,8 +81,7 @@ chiri/
 ├── docs/                        # PRODUCT-, TECHNICAL-, DESIGN-DIRECTION.md
 ├── .env.example                 # OPENROUTER_API_KEY, model names, size cap
 ├── package.json  tsconfig.json  vite.config.ts  vitest.config.ts  eslint.config.js  index.html
-├── mockups/  +  assessment PDF
-├── ai-sessions/                 # raw session files, secrets masked (added last)
+├── mockups/
 ├── shared/                      # contracts used by both client and server
 │   └── schemas/
 │       ├── flag.ts              # zod + inferred type: flag kinds, span, reason
